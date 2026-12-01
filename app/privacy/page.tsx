@@ -13,7 +13,7 @@ const CARD = pageCardImages('privacy')
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, GDPR compliance, and your rights. Last updated 28-11-2026.',
+  description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, GDPR compliance, and your rights. Last updated 01-12-2026.',
   alternates: {
     canonical: 'https://ciphera.net/privacy',
   },
@@ -36,7 +36,7 @@ const privacySchema = {
   name: 'Privacy Policy',
   description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, and GDPR compliance.',
   url: 'https://ciphera.net/privacy',
-  dateModified: '2026-11-28',
+  dateModified: '2026-12-01',
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -184,10 +184,10 @@ const SECTIONS: LegalSectionData<PrivacySectionId>[] = [
           <a href="mailto:privacy@ciphera.net" className={LINK}>privacy@ciphera.net</a>.
         </p>
         <p className={P}>
-          Website owners can connect tools of their choice &mdash; such as an AI assistant &mdash; to their own Pulse analytics. When they do, Pulse provides aggregated statistics about their website to that tool on their instruction. The tool&rsquo;s provider receives the data as the website owner&rsquo;s recipient, not as Ciphera&rsquo;s sub-processor, and it may be located outside the European Union. Ciphera does not connect any such tool itself, and never sends analytics to an AI provider on its own initiative.
+          Website owners can connect tools of their choice, such as an AI assistant, to their own Pulse analytics. When they do, Pulse provides aggregated statistics about their website to that tool on their instruction. The tool&rsquo;s provider receives the data as the website owner&rsquo;s recipient, not as Ciphera&rsquo;s sub-processor, and it may be located outside the European Union. Ciphera does not connect any such tool itself and, apart from Pulse Analyst described below, never sends analytics to an AI provider on its own initiative.
         </p>
         <p className={P}>
-          <strong>Pulse Analyst.</strong> A team that uses Pulse Analyst can ask it questions about one of its websites. To answer, Pulse sends an AI model the question, the earlier questions and answers in the same conversation, the website&rsquo;s domain and timezone, the names of its events and funnels, its most visited pages and main sources over the last 30 days, its average daily visitors over the last four weeks, the aggregated statistics the answer needs, and the memories Analyst keeps about the website from the team&rsquo;s conversations. Pulse adds nothing about the person who asks. The model runs at Infomaniak in Switzerland, our sub-processor, which keeps a request only for as long as it takes to answer and does not use it to train its models. Pulse keeps each person&rsquo;s questions and answers for 30 days and then deletes them. Memories are kept until the team deletes them or the website is deleted.
+          <strong>Pulse Analyst.</strong> A team that uses Pulse Analyst can ask it questions about one of its websites. To answer, Pulse sends an AI model the question, the earlier questions and answers in the same conversation, the website&rsquo;s domain and timezone, the names of its events and funnels, its most visited pages and main sources over the last 30 days, its average daily visitors over the last four weeks, the aggregated statistics the answer needs, and the memories Analyst keeps about the website from the team&rsquo;s conversations. Pulse adds nothing about the person who asks. Analyst can also explain a sharp rise or fall in a website&rsquo;s weekly visitors without anyone asking: Pulse then writes the question itself and sends it with the same information about the website, without an earlier conversation. The model runs at Infomaniak in Switzerland, our sub-processor, which keeps a request only for as long as it takes to answer and does not use it to train its models. Pulse keeps each person&rsquo;s questions and answers for 30 days and then deletes them. It keeps Analyst&rsquo;s explanations of the changes it noticed for 90 days. Memories are kept until the team deletes them or the website is deleted.
         </p>
         <p className={P}>
           <strong>Data you connect to or import into Pulse.</strong> Pulse can connect to Google Search Console, and can import a website&rsquo;s history from Google Analytics and from other analytics tools the website owner chooses. We process this data as the website owner&rsquo;s processor, like the rest of their Pulse analytics.
@@ -709,7 +709,7 @@ export default function PrivacyPolicyPage() {
       />
       <PageOpeningC title="Privacy Policy" lead={PRIVACY.LEAD}>
         <p className="mt-8 text-sm tabular-nums text-muted-foreground">
-          Last updated: <time dateTime="2026-11-28">28-11-2026</time>
+          Last updated: <time dateTime="2026-12-01">01-12-2026</time>
         </p>
       </PageOpeningC>
       <LegalSections sections={SECTIONS} summaries={PRIVACY.SUMMARIES} next={{ href: '/terms', label: 'Terms of Service' }} />
