@@ -50,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: '2026-11-13',
+      lastModified: '2026-12-02',
     },
     {
       // The processing agreement (PUL-37): published 30-10-2026, in force 29-11-2026; Annexes III and IV updated 02-11-2026.
