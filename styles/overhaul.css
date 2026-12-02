@@ -1,7 +1,9 @@
 /* The overhaul (released 18-10-2026; built in Rounds 1 to 7). Motion from Round 1 (16-10-2026). Facet's one easing curve and duration scale:
    ease.apple = cubic-bezier(0.32, 0.72, 0, 1); 150 / 250 / 400 / 600 ms. The intro
-   uses longer durations on purpose (a scene, not a UI state change). Every animated
-   property is compositor-only (opacity, transform, stroke-dashoffset on one path). */
+   uses longer durations on purpose (a scene, not a UI state change). `.hz-glow` goes on
+   plain elements only (the horizon's glow wrappers, the globe), never on anything inside
+   an SVG: an opacity animation is cheap only on an element the browser can fade as a layer.
+   On SVG groups with blur filters, Safari redrew the whole scene on every frame (02-12-2026). */
 
 .hz-rim {
   stroke-dasharray: 1;
@@ -10,6 +12,7 @@
 }
 .hz-glow {
   opacity: 0;
+  will-change: opacity;
   animation:
     hz-rise 2.8s cubic-bezier(0.32, 0.72, 0, 1) 0.45s both,
     hz-breathe 9s ease-in-out 3.3s infinite alternate;

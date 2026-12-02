@@ -181,16 +181,49 @@ type Less = { cities?: boolean; half?: boolean }
 function Layer({ s, g, look, labels, id, quiet = false, world = false, cities = true, half = false }: { s: Scene; g: ReturnType<typeof scene>; look: 'land' | 'lights'; labels: boolean; id: string; quiet?: boolean; world?: boolean } & Less) {
   const arc = `M ${g.diegem.x.toFixed(1)} ${g.diegem.y.toFixed(1)} Q ${((g.diegem.x + g.geneva.x) / 2 + 30).toFixed(1)} ${(Math.min(g.diegem.y, g.geneva.y) - 40).toFixed(1)} ${g.geneva.x.toFixed(1)} ${g.geneva.y.toFixed(1)}`
   const dim = quiet ? 0.4 : 1
+  const box = { 'aria-hidden': true, viewBox: `0 0 ${s.w} ${s.h}`, preserveAspectRatio: s.align, className: `absolute inset-0 h-full w-full ${s.className}` } as const
+  // 🔴 Two SVGs of the same box, drawn in the original order: everything up to the arc in the first, then the arc's
+  // travelling light, the two places, the routes and the labels in the second, on a layer of its own (will-change).
+  // The light and the rings (`eo-pulse`, `eo-ring`) animate for ever, and an animated element inside the first SVG's
+  // clipped group made Safari re-render that whole group, the dot-field picture of the land included, on every frame:
+  // ciphera.net's home measured 37 fps at rest in WebKit with them running, 60 without (02-12-2026).
   return (
-    <svg aria-hidden="true" viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio={s.align} className={`absolute inset-0 h-full w-full ${s.className}`}>
+    <>
+      <svg {...box}>
+        <defs>
+          <radialGradient id={`${id}-light`}>
+            <stop offset="0" stopColor="#FFD9A8" stopOpacity="0.95" />
+            <stop offset="0.35" stopColor="#FFB36B" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#FD5E0F" stopOpacity="0" />
+          </radialGradient>
+          <clipPath id={`${id}-disc`}>
+            <circle cx={s.cx} cy={s.cy} r={s.r} />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${id}-disc)`}>
+          {/* The lights look's land is a static file (dot-field.ts): thousands of inline circles weighed megabytes. The
+              mock-only land look still draws them inline. */}
+          {look === 'lights' ? (
+            <image href={cdnUrl(quiet ? DOT_FIELDS.globeMobile : DOT_FIELDS.globeDesktop)} x="0" y="0" width={s.w} height={s.h} />
+          ) : (
+            g.land().map((p, i) => (
+              <circle key={i} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={landRadius(p.k, quiet).toFixed(2)} fill="#f4f4f4" fillOpacity={landOpacity(p.k, look, quiet).toFixed(3)} />
+            ))
+          )}
+          {look === 'lights' && cities &&
+            g.cities.filter((_, i) => !half || i % 2 === 0).map((p, i) => (
+              <g key={i}>
+                <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={(15 * p.size * (0.4 + 0.6 * p.k)).toFixed(1)} fill={`url(#${id}-light)`} opacity={dim * (half ? 0.55 : 1)} />
+                <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={(1.4 * (0.5 + 0.5 * p.size)).toFixed(2)} fill="#FFE7C8" fillOpacity="0.9" />
+              </g>
+            ))}
+          {!quiet && !world && <path d={arc} fill="none" stroke="#f4f4f4" strokeOpacity="0.2" strokeWidth="1.2" />}
+        </g>
+      </svg>
+      <svg {...box} style={{ willChange: 'transform' }}>
       <defs>
         <radialGradient id={`${id}-glow`}>
           <stop offset="0" stopColor="#FD5E0F" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#FD5E0F" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id={`${id}-light`}>
-          <stop offset="0" stopColor="#FFD9A8" stopOpacity="0.95" />
-          <stop offset="0.35" stopColor="#FFB36B" stopOpacity="0.45" />
           <stop offset="1" stopColor="#FD5E0F" stopOpacity="0" />
         </radialGradient>
         {/* Routes fade in below the buttons, so they never cross the copy. */}
@@ -201,31 +234,12 @@ function Layer({ s, g, look, labels, id, quiet = false, world = false, cities = 
         <mask id={`${id}-routes`} maskUnits="userSpaceOnUse" x={-200} y={-200} width={s.w + 400} height={s.h + 400}>
           <rect x={-200} y={-200} width={s.w + 400} height={s.h + 400} fill={`url(#${id}-routes-fade)`} />
         </mask>
-        <clipPath id={`${id}-disc`}>
+        <clipPath id={`${id}-disc-top`}>
           <circle cx={s.cx} cy={s.cy} r={s.r} />
         </clipPath>
       </defs>
-      <g clipPath={`url(#${id}-disc)`}>
-        {/* The lights look's land is a static file (dot-field.ts): thousands of inline circles weighed megabytes. The
-            mock-only land look still draws them inline. */}
-        {look === 'lights' ? (
-          <image href={cdnUrl(quiet ? DOT_FIELDS.globeMobile : DOT_FIELDS.globeDesktop)} x="0" y="0" width={s.w} height={s.h} />
-        ) : (
-          g.land().map((p, i) => (
-            <circle key={i} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={landRadius(p.k, quiet).toFixed(2)} fill="#f4f4f4" fillOpacity={landOpacity(p.k, look, quiet).toFixed(3)} />
-          ))
-        )}
-        {look === 'lights' && cities &&
-          g.cities.filter((_, i) => !half || i % 2 === 0).map((p, i) => (
-            <g key={i}>
-              <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={(15 * p.size * (0.4 + 0.6 * p.k)).toFixed(1)} fill={`url(#${id}-light)`} opacity={dim * (half ? 0.55 : 1)} />
-              <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={(1.4 * (0.5 + 0.5 * p.size)).toFixed(2)} fill="#FFE7C8" fillOpacity="0.9" />
-            </g>
-          ))}
-        {!quiet && !world && <>
-        <path d={arc} fill="none" stroke="#f4f4f4" strokeOpacity="0.2" strokeWidth="1.2" />
-        <path className="eo-pulse" d={arc} pathLength={1} fill="none" stroke="#FFB36B" strokeWidth="2" strokeLinecap="round" />
-        </>}
+      <g clipPath={`url(#${id}-disc-top)`}>
+        {!quiet && !world && <path className="eo-pulse" d={arc} pathLength={1} fill="none" stroke="#FFB36B" strokeWidth="2" strokeLinecap="round" />}
         {!quiet && <>
         {[g.diegem, g.geneva].map((p, i) => (
           <g key={i}>
@@ -256,7 +270,8 @@ function Layer({ s, g, look, labels, id, quiet = false, world = false, cities = 
           <text x={g.geneva.x + 18} y={g.geneva.y + 16} fill="#a3a3a3" fontSize="13" stroke="#0a0a0a" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round">Where your data is stored</text>
         </g>
       )}
-    </svg>
+      </svg>
+    </>
   )
 }
 
