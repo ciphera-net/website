@@ -86,7 +86,7 @@ export const POST = {
   // Option B: the homepage's closing band, without its arc (an arc never sits at both ends of a page: D23).
   band: {
     title: 'Try Pulse on your own site.',
-    lead: 'It is free for one site. Or tell us what you are building.',
+    lead: 'It is free for five sites. Or tell us what you are building.',
     primary: { label: 'Try Pulse free', href: 'https://pulse.ciphera.net/signup' },
     secondary: { label: 'Contact us', href: '/contact' },
   },

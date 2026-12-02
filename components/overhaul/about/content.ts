@@ -175,7 +175,7 @@ export const PRESS = {
 // Round 4b (17-10): an optional closing band before the footer, in the homepage closing's warm horizon. Humanized.
 export const CLOSING = {
   title: 'Questions about Ciphera?',
-  lead: 'Write to hello@ciphera.net. If you want to see what we make, Pulse is free to try on one site.',
+  lead: 'Write to hello@ciphera.net. If you want to see what we make, Pulse is free to try on five sites.',
   primary: { label: 'Contact us', href: '/contact' },
   secondary: { label: 'Try Pulse free', href: 'https://pulse.ciphera.net/signup' },
 }

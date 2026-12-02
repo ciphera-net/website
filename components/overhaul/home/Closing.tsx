@@ -30,7 +30,7 @@ export function Closing() {
           Try Pulse on your own site.
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-          It is free for one site. Or tell us what you are building.
+          It is free for five sites. Or tell us what you are building.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="https://pulse.ciphera.net/signup" className="inline-flex h-12 items-center gap-2 bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-[#E54E00]">
