@@ -103,7 +103,7 @@ const GROUPS: FAQGroup[] = [
       },
       {
         q: 'Can I self-host Ciphera services?',
-        a: 'The open-source pieces — like Tessera, our OPAQUE core — you can run yourself today. The managed platform isn’t offered for self-hosting: running it ourselves is how we guarantee automatic security patches, monitored infrastructure, and Swiss data residency.',
+        a: 'You can run Pulse Analytics yourself: Pulse Community Edition is published under the AGPL and runs on your own server. The open-source pieces, like Tessera, our OPAQUE core, run anywhere too. The rest of the platform runs only as our managed service, which is how we guarantee automatic security patches, monitored infrastructure and Swiss data residency.',
       },
     ],
   },
