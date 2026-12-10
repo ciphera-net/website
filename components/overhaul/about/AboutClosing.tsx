@@ -56,7 +56,7 @@ export function AboutClosing({ arc = true }: { arc?: boolean }) {
           </a>
           <a
             href={CLOSING.secondary.href}
-            className="inline-flex h-12 items-center gap-2 border border-white/10 bg-white/[0.04] px-6 text-sm font-medium text-foreground backdrop-blur-md transition-colors duration-150 hover:bg-white/[0.08]"
+            className="inline-flex h-12 items-center gap-2 border border-white/10 bg-[#141414] px-6 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-[#1e1e1e]"
           >
             {CLOSING.secondary.label}
           </a>

@@ -26,7 +26,7 @@ import { CLOSING } from './content'
 // justify-center so they can stretch to the full width of a phone without their label drifting left.
 export const BUTTON = 'inline-flex h-12 items-center justify-center gap-2 px-6 text-sm font-medium transition-colors duration-150'
 export const PRIMARY = `${BUTTON} bg-primary text-primary-foreground hover:bg-[#E54E00]`
-export const SECONDARY = `${BUTTON} border border-white/10 bg-white/[0.04] text-foreground backdrop-blur-md hover:bg-white/[0.08]`
+export const SECONDARY = `${BUTTON} border border-white/10 bg-[#141414] text-foreground hover:bg-[#1e1e1e]`
 
 /**
  * The lead, word for word. It is two sentences, each its own instruction, so each sits in an inline-block: a line can

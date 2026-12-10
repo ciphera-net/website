@@ -66,9 +66,9 @@ const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', display: 'sw
 const badge: Record<Chrome, string> = {
   bar: 'border border-border bg-card',
   pill: 'rounded-full border border-border bg-card',
-  glass: 'rounded-full bg-white/10 ring-1 ring-white/15 backdrop-blur',
-  barGlass: 'border border-white/[0.08] bg-[#0f0f0f]/55 backdrop-blur-md',
-  pillGlass: 'rounded-full border border-white/[0.08] bg-[#0f0f0f]/55 backdrop-blur-md',
+  glass: 'rounded-full bg-[#232323] ring-1 ring-white/15',
+  barGlass: 'border border-white/[0.08] bg-[#0f0f0f]',
+  pillGlass: 'rounded-full border border-white/[0.08] bg-[#0f0f0f]',
 }
 const badgeChip: Record<Chrome, string> = {
   bar: 'bg-foreground text-background',
@@ -88,8 +88,8 @@ const secondary: Record<Chrome, string> = {
   bar: 'border border-border bg-background/60 text-foreground hover:bg-accent',
   pill: 'rounded-full border border-border bg-background/60 text-foreground hover:bg-white/[0.06]',
   glass: 'rounded-full text-white/90 hover:text-white',
-  barGlass: 'border border-white/10 bg-white/[0.04] text-foreground backdrop-blur-md hover:bg-white/[0.08]',
-  pillGlass: 'rounded-full border border-white/10 bg-white/[0.04] text-foreground backdrop-blur-md hover:bg-white/[0.08]',
+  barGlass: 'border border-white/10 bg-[#141414] text-foreground hover:bg-[#1e1e1e]',
+  pillGlass: 'rounded-full border border-white/10 bg-[#141414] text-foreground hover:bg-[#1e1e1e]',
 }
 
 export function OverhaulHero({ chrome, serifHeadline = false, product = false, showBadge = true, below = 'proofs', rails = false }: { chrome: Chrome; serifHeadline?: boolean; product?: boolean; showBadge?: boolean; below?: Below; rails?: boolean }) {

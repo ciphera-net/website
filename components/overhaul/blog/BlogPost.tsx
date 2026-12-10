@@ -217,7 +217,7 @@ function ClosingBand() {
         <a href={POST.band.primary.href} className="inline-flex h-12 items-center gap-2 bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-[#E54E00]">
           {POST.band.primary.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
-        <a href={POST.band.secondary.href} className="inline-flex h-12 items-center gap-2 border border-white/10 bg-white/[0.04] px-6 text-sm font-medium text-foreground backdrop-blur-md transition-colors duration-150 hover:bg-white/[0.08]">
+        <a href={POST.band.secondary.href} className="inline-flex h-12 items-center gap-2 border border-white/10 bg-[#141414] px-6 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-[#1e1e1e]">
           {POST.band.secondary.label}
         </a>
       </div>
