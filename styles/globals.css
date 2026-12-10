@@ -44,6 +44,24 @@
 }
 
 @layer components {
+  /* * Facet's pop-ups, solid (10-12-2026): their own colour, fully opaque, with no backdrop filter. Facet 0.4 draws
+   * `.facet-glass` (a Select's list, a toast), `.facet-glass-layer` (a Modal, its fill on ::before) and
+   * `.facet-glass-dark` (a tooltip) at 75% over a 40 px blur, and a backdrop blur flickers on macOS in Low Power
+   * Mode where the page's movement starts and stops. `html:root` outweighs Facet's one class and a utility beside
+   * it. __tests__/no-live-blur.test.mjs reads Facet's installed sheet and fails on a blurred rule of Facet's that
+   * this sheet does not switch off, so a Facet update that adds one shows. */
+  html:root .facet-glass,
+  html:root .facet-glass-layer::before {
+    background-color: rgb(var(--popover));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html:root .facet-glass-dark {
+    background-color: rgb(15 15 15);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
   /* * Primary button — Facet: sharp, no glow, no scale */
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2;

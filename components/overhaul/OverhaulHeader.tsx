@@ -5,8 +5,11 @@
  *   bar   — Facet as written: opaque surface, hairline border, sharp corners.
  *   pill  — Facet tokens with `radius.full` for the bar and buttons; panels need one
  *           new radius (16px) that Facet does not have today.
- *   glass — the reference: translucent + backdrop-blur, white CTA (breaks Facet's
- *           "no backdrop-blur" and "orange is the CTA" rules).
+ *   glass — the reference: a glass look with a white CTA (breaks Facet's "orange is
+ *           the CTA" rule).
+ * Every glass chrome is solid since 10-12-2026: its colour, fully opaque, with no
+ * backdrop blur, which flickered on macOS in Low Power Mode (a white tint takes its
+ * colour over the page's #0a0a0a; __tests__/no-live-blur.test.mjs).
  * Menu content assumes the Pulse-focus IA (one product menu); in the build it is
  * still the CMS menu document.
  */
@@ -68,23 +71,23 @@ const RESOURCES: Item[] = [
 ]
 
 // The cluster on the right (menus + actions); the logo stands alone on the left, as in the reference.
-// 🔴 The cluster's SURFACE is a separate background layer, never a class on the element that contains the
-// dropdown panel. An element with `backdrop-filter` is a "backdrop root": a blurred child inside it can only blur
-// the parent's own contents, so the panel would show the page behind it unblurred.
+// The cluster's SURFACE is a separate background layer behind the element that holds the dropdown panel. It kept
+// the panel's blur working (an element with a backdrop filter is a backdrop root) until 10-12-2026, when every
+// surface became solid.
 const surface: Record<Chrome, string> = {
   bar: 'border border-border bg-card',
   pill: 'rounded-full border border-border bg-card',
-  glass: 'rounded-full bg-white/[0.06] ring-1 ring-white/10 backdrop-blur-md',
-  barGlass: 'border border-white/[0.08] bg-[#0f0f0f]/55 backdrop-blur-xl backdrop-saturate-150',
-  pillGlass: 'rounded-full border border-white/[0.08] bg-[#0f0f0f]/55 backdrop-blur-xl backdrop-saturate-150',
+  glass: 'rounded-full bg-[#191919] ring-1 ring-white/10',
+  barGlass: 'border border-white/[0.08] bg-[#0f0f0f]',
+  pillGlass: 'rounded-full border border-white/[0.08] bg-[#0f0f0f]',
 }
 // Behind the whole header once the page scrolls: over content, a free-standing logo would sit on the text.
 const band: Record<Chrome, string> = {
   bar: 'border-b border-border bg-background',
   pill: 'border-b border-border bg-background',
-  glass: 'border-b border-white/[0.06] bg-[#0a0a0a]/60 backdrop-blur-xl backdrop-saturate-150',
-  barGlass: 'border-b border-white/[0.06] bg-[#0a0a0a]/60 backdrop-blur-xl backdrop-saturate-150',
-  pillGlass: 'border-b border-white/[0.06] bg-[#0a0a0a]/60 backdrop-blur-xl backdrop-saturate-150',
+  glass: 'border-b border-white/[0.06] bg-[#0a0a0a]',
+  barGlass: 'border-b border-white/[0.06] bg-[#0a0a0a]',
+  pillGlass: 'border-b border-white/[0.06] bg-[#0a0a0a]',
 }
 const trigger: Record<Chrome, string> = {
   bar: 'h-9 px-3 hover:bg-accent data-[state=open]:bg-accent',
@@ -96,9 +99,9 @@ const trigger: Record<Chrome, string> = {
 const panel: Record<Chrome, string> = {
   bar: 'border border-border bg-card',
   pill: 'rounded-[16px] border border-border bg-card',
-  glass: 'rounded-[18px] bg-[#121212]/80 ring-1 ring-white/10 backdrop-blur-xl',
-  barGlass: 'border border-white/[0.08] bg-[#0f0f0f]/75 backdrop-blur-2xl backdrop-saturate-150',
-  pillGlass: 'rounded-[16px] border border-white/[0.08] bg-[#0f0f0f]/75 backdrop-blur-2xl backdrop-saturate-150',
+  glass: 'rounded-[18px] bg-[#121212] ring-1 ring-white/10',
+  barGlass: 'border border-white/[0.08] bg-[#0f0f0f]',
+  pillGlass: 'rounded-[16px] border border-white/[0.08] bg-[#0f0f0f]',
 }
 const tile: Record<Chrome, string> = {
   bar: 'hover:bg-accent',
@@ -299,7 +302,7 @@ function MobileMenu({ chrome }: { chrome: Chrome }) {
         }}
         className={cn(
           'inline-flex h-10 w-10 items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden',
-          chrome === 'bar' ? 'border border-border' : chrome === 'barGlass' ? 'border border-white/[0.08] bg-[#0f0f0f]/55 backdrop-blur-xl backdrop-saturate-150' : chrome === 'pillGlass' ? 'rounded-full border border-white/[0.08] bg-[#0f0f0f]/55 backdrop-blur-xl backdrop-saturate-150' : 'rounded-full bg-white/[0.06] ring-1 ring-white/10',
+          chrome === 'bar' ? 'border border-border' : chrome === 'barGlass' ? 'border border-white/[0.08] bg-[#0f0f0f]' : chrome === 'pillGlass' ? 'rounded-full border border-white/[0.08] bg-[#0f0f0f]' : 'rounded-full bg-[#191919] ring-1 ring-white/10',
         )}
       >
         {open ? <X className="h-5 w-5 text-foreground" aria-hidden="true" /> : <List className="h-5 w-5 text-foreground" aria-hidden="true" />}

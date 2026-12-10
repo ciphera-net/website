@@ -54,7 +54,7 @@ export function Fingerprint() {
       <p className="text-sm text-muted-foreground">What your browser told this page a moment ago</p>
       <ul className="mt-5 flex flex-wrap justify-center gap-2">
         {traits.map((t, i) => (
-          <li key={t.label} className="flex items-center gap-2.5 border border-white/[0.08] bg-[#0f0f0f]/55 px-3 py-2 backdrop-blur-md">
+          <li key={t.label} className="flex items-center gap-2.5 border border-white/[0.08] bg-[#0f0f0f] px-3 py-2">
             <span className="text-xs text-muted-foreground">{t.label}</span>
             <span className="relative text-[13px] font-medium tabular-nums text-foreground/90">
               {t.value ?? '…'}

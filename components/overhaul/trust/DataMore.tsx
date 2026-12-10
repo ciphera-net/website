@@ -272,7 +272,7 @@ function Pin({ x, y, label, i }: { x: number; y: number; label: string; i: numbe
       {/* The label rides ABOVE its pin from lg up (it cannot reach a neighbouring pin sideways); on smaller screens the
           legend under the image carries the words. bottom-6, not bottom-3: the anchor box is the 14 px dot's, so
           bottom-3 put the label's lower edge 2 px below the pin's centre and covered it (caught by looking, 17-10). */}
-      <span className="absolute bottom-6 left-[-7px] hidden whitespace-nowrap border border-border bg-background/90 px-2.5 py-1 text-xs text-foreground backdrop-blur-sm lg:block">
+      <span className="absolute bottom-6 left-[-7px] hidden whitespace-nowrap border border-border bg-background px-2.5 py-1 text-xs text-foreground lg:block">
         {label}
       </span>
     </span>
