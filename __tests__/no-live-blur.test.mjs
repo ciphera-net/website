@@ -80,15 +80,30 @@ test('no file of the site draws a live blur', () => {
   assert.deepEqual(found, [])
 })
 
-test('every blurred rule of Facet\'s installed sheet is switched off behind html:root and filled opaque', () => {
-  const facetCss = readFileSync(createRequire(join(root, 'package.json')).resolve('@ciphera-net/facet/styles'), 'utf-8')
+/** The stylesheet's switch-off for one of Facet's selectors: no backdrop filter, an opaque fill. */
+function switchedOff(ours, selector) {
+  const body = ours.filter((r) => r.selectors.includes(`html:root ${selector}`)).map((r) => r.body).join('\n')
+  return body.includes('-webkit-backdrop-filter: none;') && body.includes('backdrop-filter: none;') && OPAQUE.test(body)
+}
+
+test('Facet\'s three glass classes are switched off behind html:root and filled opaque', () => {
+  // Facet 0.4 draws them at 75% over a 40 px blur. This holds wherever the tests run, CI included, which runs them
+  // without node_modules: the test below, which reads Facet's installed sheet, cannot run there.
   const ours = rules(read('styles/globals.css'))
-  const blurred = [...new Set(rules(facetCss).filter((r) => blurs(r.body)).flatMap((r) => r.selectors))]
-  const missing = blurred.filter((selector) => {
-    const body = ours.filter((r) => r.selectors.includes(`html:root ${selector}`)).map((r) => r.body).join('\n')
-    return !(body.includes('-webkit-backdrop-filter: none;') && body.includes('backdrop-filter: none;') && OPAQUE.test(body))
-  })
-  assert.deepEqual(missing, [])
+  assert.deepEqual(['.facet-glass', '.facet-glass-layer::before', '.facet-glass-dark'].filter((s) => !switchedOff(ours, s)), [])
+})
+
+test('every blurred rule of Facet\'s installed sheet is switched off too, a new one included', (t) => {
+  let sheet
+  try {
+    sheet = createRequire(join(root, 'package.json')).resolve('@ciphera-net/facet/styles')
+  } catch {
+    t.skip('Facet is not installed here (CI runs the tests without node_modules); the test above still holds')
+    return
+  }
+  const ours = rules(read('styles/globals.css'))
+  const blurred = [...new Set(rules(readFileSync(sheet, 'utf-8')).filter((r) => blurs(r.body)).flatMap((r) => r.selectors))]
+  assert.deepEqual(blurred.filter((selector) => !switchedOff(ours, selector)), [])
   // Control: the sheet's reader finds a blurred rule.
   assert.deepEqual(rules('.a { backdrop-filter: blur(40px); }\n.b { backdrop-filter: none; }').filter((r) => blurs(r.body)).flatMap((r) => r.selectors), ['.a'])
 })
