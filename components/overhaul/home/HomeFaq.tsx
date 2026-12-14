@@ -11,7 +11,7 @@ export const FAQ = [
   { q: 'What is Pulse Analytics?', a: 'Web analytics that shows how your site is doing without cookies and without following anyone. It is hosted in Switzerland and the Personal plan is free forever. See pulse.ciphera.net.' },
   { q: 'Where is my data stored?', a: 'On servers in Geneva, with backups elsewhere in Switzerland, under the Swiss data protection act. Ciphera itself is a Belgian company, so Belgian law and the GDPR apply to us as well.' },
   { q: 'Do you use cookies or fingerprinting?', a: 'No. This site sets no cookies, and Pulse counts visits without cookies and without building a fingerprint of anyone.' },
-  { q: 'Is your software open source?', a: 'Much of it. The Pulse app and CLI, Tessera (the library behind our sign-in), 14 platform integrations and this website are public on GitHub.' },
+  { q: 'Is your software open source?', a: "Much of it. Pulse Community Edition, with all of Pulse's analytics for your own server, is public on GitHub, and so are the Pulse CLI, Tessera (the library behind our sign-in), 14 platform integrations and this website." },
   { q: 'Can I export or delete my data?', a: 'Yes. Pulse exports your data as CSV, Excel or JSON, and you can delete it whenever you want.' },
   { q: 'How do I get in touch?', a: 'Email hello@ciphera.net or use the contact page.' },
 ]

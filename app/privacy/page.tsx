@@ -13,7 +13,7 @@ const CARD = pageCardImages('privacy')
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, GDPR compliance, and your rights. Last updated 07-12-2026.',
+  description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, GDPR compliance, and your rights. Last updated 14-12-2026.',
   alternates: {
     canonical: 'https://ciphera.net/privacy',
   },
@@ -36,7 +36,7 @@ const privacySchema = {
   name: 'Privacy Policy',
   description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, and GDPR compliance.',
   url: 'https://ciphera.net/privacy',
-  dateModified: '2026-12-07',
+  dateModified: '2026-12-14',
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -163,7 +163,7 @@ const SECTIONS: LegalSectionData<PrivacySectionId>[] = [
           4.3. Pulse Analytics
         </h3>
         <p className={P}>
-          Pulse is our self-hosted analytics platform, designed as a privacy-first alternative to Google Analytics. For websites using Pulse, we collect:
+          Pulse is the analytics platform we run ourselves, designed as a privacy-first alternative to Google Analytics. For websites using Pulse, we collect:
         </p>
         <ul className={UL}>
           <li><strong>Page views</strong> — Aggregated page view counts per URL, not tied to individual visitors.</li>
@@ -709,7 +709,7 @@ export default function PrivacyPolicyPage() {
       />
       <PageOpeningC title="Privacy Policy" lead={PRIVACY.LEAD}>
         <p className="mt-8 text-sm tabular-nums text-muted-foreground">
-          Last updated: <time dateTime="2026-12-07">07-12-2026</time>
+          Last updated: <time dateTime="2026-12-14">14-12-2026</time>
         </p>
       </PageOpeningC>
       <LegalSections sections={SECTIONS} summaries={PRIVACY.SUMMARIES} next={{ href: '/terms', label: 'Terms of Service' }} />
