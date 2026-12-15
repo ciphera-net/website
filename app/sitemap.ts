@@ -46,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Legal pages
     {
       url: `${baseUrl}/privacy`,
-      lastModified: '2026-12-14',
+      lastModified: '2026-12-15',
     },
     {
       url: `${baseUrl}/terms`,

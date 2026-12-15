@@ -146,7 +146,7 @@ export const PROVIDERS = {
     { name: 'Exoscale', mark: 'exoscale', role: 'Our email server', sees: 'Our email', where: 'Switzerland', place: 'ch' },
     { name: 'bunny.net', mark: 'bunnydotnet', role: "Content delivery, DNS, DDoS protection, and hosting for this website and Pulse's web pages", sees: 'Every request, including IP addresses', where: 'Slovenia, servers worldwide', place: 'si' },
     { name: 'Mollie', mark: 'mollie', role: 'Payments', sees: 'Billing and subscription details', where: 'Netherlands', place: 'nl' },
-    { name: 'GitHub', mark: 'github', role: 'Our source code', sees: 'Code, no personal data about you', where: 'United States', place: 'us' },
+    { name: 'GitHub', mark: 'github', role: 'Our source code, and pull requests you ask Pulse to open', sees: 'Code, and the file Pulse adds to your repository if you connect GitHub', where: 'United States', place: 'us' },
     { name: "Let's Encrypt", mark: 'letsencrypt', role: 'Security certificates', sees: 'Our domain names, no personal data', where: 'United States', place: 'us' },
     { name: 'Linear', mark: 'linear', role: 'Our internal work tracker', sees: 'Technical notes, no personal data about you', where: 'United States', place: 'us' },
   ],

@@ -43,8 +43,8 @@ export const subprocessors: Subprocessor[] = [
   },
   {
     service: 'GitHub',
-    purpose: 'Source code hosting',
-    dataProcessed: 'Source code',
+    purpose: 'Source code hosting, and the pull requests Pulse opens for customers who connect GitHub',
+    dataProcessed: "Source code; for a customer who connects GitHub, the file Pulse adds to their repository, with their website's domain and site key",
     location: 'United States',
   },
   {
