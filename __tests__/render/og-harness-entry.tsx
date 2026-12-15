@@ -391,7 +391,6 @@ async function main() {
     titleDots: { metrics: { layout: metrics.layout, lines: metrics.lines, dots: metrics.dots }, fallback: { layout: fallback.layout, lines: fallback.lines, dots: fallback.dots } },
     url: {
       page: cardPath('page', 'about', card),
-      learn: cardPath('learn', 'pulse~core-web-vitals', { label: 'Learn', title: 'Core Web Vitals' }),
       parsed: [
         parseCardFile(cardPath('page', 'about', card).slice(4)),
         parseCardFile('learn--pulse~core-web-vitals--0123456789ab.png'),
@@ -417,7 +416,7 @@ async function main() {
         parseCardFile('pulse-posts--google-analytics-alternative--5afc158210f8.png'),
       ],
       hex: {
-        keys: { about: addressKey('about'), learn: addressKey('pulse~core-web-vitals') },
+        keys: { about: addressKey('about') },
         pulseCard: `pulse-post--${addressKey('google-analytics-alternative')}--5afc158210f8.png`,
         parsed: [
           parseCardFile(`learn--${addressKey('pulse~core-web-vitals')}--0123456789ab.png`),

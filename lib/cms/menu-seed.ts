@@ -51,7 +51,6 @@ export const HEADER_COMPANY_ITEMS_2: SeedItem[] = [
 
 export const HEADER_RESOURCES_ITEMS: SeedItem[] = [
   item('Blog', '/blog', 'Privacy & security insights', 'leaf'),
-  item('Learn', '/learn', 'Guides & references for Ciphera products', 'book-open'),
   item('Glossary', '/glossary', 'Privacy & cryptography terms, defined precisely', 'file-text'),
   item('Ciphera ID', '/products/id', 'How signing in to Ciphera works', 'auth-logo'),
   item('Contact', '/contact', 'Get in touch with our team', 'mail'),
@@ -98,7 +97,6 @@ export const FOOTER_COMPANY_ITEMS: SeedItem[] = [
 
 export const FOOTER_RESOURCES_ITEMS: SeedItem[] = [
   item('Blog', '/blog', ''),
-  item('Learn', '/learn', ''),
   item('Glossary', '/glossary', ''),
   item('Ciphera ID', '/products/id', ''),
   item('Help Center', 'https://help.ciphera.net', ''),

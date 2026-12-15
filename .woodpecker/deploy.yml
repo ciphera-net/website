@@ -456,6 +456,8 @@ steps:
       # /sustainability: a Bunny edge rule allows at most 5 conditions of 5 patterns
       # (25 total), the static exclusions already use 3 conditions, so the HTML
       # allowlist is capped at 10 patterns and those three sections stay uncached.
+      # The /learn* pattern below purges the cached Learn pages so the edge drops them on the release that moved the
+      # section to docs.ciphera.net (12-2026). It can go after that release.
       - |
         for TARGET in \
           "https://ciphera.net/_next/static/*" \

@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 const CASES: Record<string, { label: string; href?: string }[]> = {
-  learn: [{ label: 'Learn' }],
+  single: [{ label: 'Blog' }],
   path: [{ label: 'Products', href: '/products' }, { label: 'Pulse' }],
   unsafe: [{ label: 'A </script><img src=x onerror=alert(1)> & B', href: '/a&b' }],
 }

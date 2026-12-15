@@ -18,7 +18,7 @@ const features = [
     description:
       'Your data is encrypted on your device before it ever reaches our servers. We can’t see it, even if we wanted to.',
     proofLabel: 'How it works',
-    proofHref: '/learn',
+    proofHref: '/trust#sign-in',
     external: false,
   },
   {

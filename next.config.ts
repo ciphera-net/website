@@ -103,6 +103,13 @@ const nextConfig: NextConfig = {
       { source: '/trust/canary-:file', destination: '/trust', permanent: true },
       { source: '/trust/report-status.txt', destination: '/trust', permanent: true },
     ]
+    // * The Learn articles (Pulse audit-rule references) moved to docs.ciphera.net in December 2026, under the
+    // * same slugs; nothing of /learn stays on this site. The specific rule comes first, the catch-all after it.
+    const learnMoved = [
+      { source: '/learn', destination: 'https://docs.ciphera.net/pulse/audit', permanent: true },
+      { source: '/learn/pulse/:slug', destination: 'https://docs.ciphera.net/pulse/audit/:slug', permanent: true },
+      { source: '/learn/:path*', destination: 'https://docs.ciphera.net/pulse/audit', permanent: true },
+    ]
     // 🔴 TIER 1 IS SPREAD FIRST SO IT ALWAYS WINS. Next applies redirects in order,
     // and a CMS row must never be able to shadow a structural redirect.
     // `generate-redirects.ts` refuses such a collision too; this ordering is the
@@ -114,6 +121,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       ...trustHub,
+      ...learnMoved,
       ...REDIRECTS,
     ]
   },

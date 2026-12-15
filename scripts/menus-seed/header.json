@@ -100,12 +100,6 @@
             "media": "leaf"
           },
           {
-            "label": "Learn",
-            "href": "/learn",
-            "description": "Guides & references for Ciphera products",
-            "media": "book-open"
-          },
-          {
             "label": "Glossary",
             "href": "/glossary",
             "description": "Privacy & cryptography terms, defined precisely",

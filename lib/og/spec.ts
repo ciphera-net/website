@@ -10,7 +10,7 @@
 export type OgBrand = 'ciphera' | 'pulse'
 export type OgCard = { label: string; title: string; lead?: string; brand?: OgBrand }
 /** `pulse-post`: a pulse.ciphera.net blog post, keyed by its slug (lib/cms/pulse-posts.ts); its page declares the card. */
-export type OgKind = 'page' | 'post' | 'term' | 'learn' | 'pulse-post'
+export type OgKind = 'page' | 'post' | 'term' | 'pulse-post'
 
 /**
  * Bump when the drawing changes: every card's address moves with it, so no cached copy is ever stale. The edge and
@@ -18,8 +18,8 @@ export type OgKind = 'page' | 'post' | 'term' | 'learn' | 'pulse-post'
  * A change that redraws only cards the old drawing broke may keep it and purge each affected card's address instead.
  * The long-title fit (23-10-2026) drew 210 of the 211 live cards byte for byte as before and fixed one (`term--pake`,
  * a word that ran off the card), so it kept `dots-1` rather than moving all 211 addresses. Done that way:
- * - the live set comes from every index, not the sitemap alone: its 71 pages, the 139 Learn pages it leaves out
- *   (noindex), pulse.ciphera.net's posts, and status.ciphera.net's card (`page` key `status`, which that site
+ * - the live set comes from every index, not the sitemap alone: its 71 pages, pulse.ciphera.net's posts,
+ *   (the 139 Learn cards it once counted left with the Learn section in 12-2026), and status.ciphera.net's card (`page` key `status`, which that site
  *   declares, so its og:image moves in the same change);
  * - purge the exact card and cover addresses, never `/og/*`, and only once the deploy is `active` on Magic Containers
  *   and has held 30 minutes: a purge before then can let an old instance draw the old card into the edge for another

@@ -89,7 +89,7 @@ test('every listed surface still raises the subject at all', () => {
 /**
  * The failure mode this repo actually has is a NEW surface, not a changed one:
  * five pages drifted while a guard in another repo stayed green. Any file under
- * app/, components/ or content/ that talks about the recovery phrase has to be
+ * app/ or components/ that talks about the recovery phrase has to be
  * on the list above, so adding a sixth surface fails here instead of shipping.
  */
 test('no unguarded surface talks about the recovery phrase', () => {
@@ -107,7 +107,7 @@ test('no unguarded surface talks about the recovery phrase', () => {
       }
     }
   }
-  for (const dir of ['app', 'components', 'content']) walk(dir)
+  for (const dir of ['app', 'components']) walk(dir)
 
   const unguarded = found.filter((f) => !SURFACES.includes(f) && f !== relative(root, import.meta.filename))
   assert.deepEqual(

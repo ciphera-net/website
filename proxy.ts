@@ -4,15 +4,13 @@ import { isRuntimeKind } from './lib/cms/runtime-config'
 import { resolvePage } from './lib/cms/page-runtime'
 import { postExists } from './components/overhaul/blog/data'
 import { termExists } from './components/overhaul/glossary/data'
-import { learnArticleExists } from './lib/learn'
 import { CMS_PAGE_HEADER, NOT_FOUND_ROUTE, classifyPath } from './lib/routing/not-found-routes.mjs'
 
 /**
  * Two jobs, in this order, before Next's router sees a request: the CMS's redirects, then the not-found gate.
  *
  * Next 16 renamed Middleware to Proxy (this was middleware.ts until R11, 20-10-2026). A proxy runs on the Node.js
- * runtime, which the gate needs: Learn's article check (`learnArticleExists`, lib/learn.ts) reads content/learn from the
- * filesystem.
+ * runtime, which the gate needs.
  */
 export async function proxy(req: NextRequest) {
   const redirect = await cmsRedirect(req)
@@ -79,8 +77,7 @@ async function cmsRedirect(req: NextRequest): Promise<NextResponse | null> {
  * The not-found gate (R11): a missing page is decided HERE, before rendering, so the router can answer it with Next's
  * own not-found page, rendered in full (lib/routing/not-found-routes.mjs has the reason a page cannot).
  *
- * - /blog/<slug>, /glossary/<slug>, /learn/<product>/<slug>: the routes' own `postExists`/`termExists`/
- *   `learnArticleExists`, the ONE answer the pages also use. A miss is rewritten to the not-found route; the address
+ * - /blog/<slug>, /glossary/<slug>: the routes' own `postExists`/`termExists`, the ONE answer the pages also use. A miss is rewritten to the not-found route; the address
  *   stays what the reader typed.
  * - /cms-page/...: the internal CMS route, never served at its own address.
  * - everything else: the content index decides whether a CMS page lives at this address; if one does,
@@ -101,8 +98,6 @@ async function notFoundGate(req: NextRequest): Promise<NextResponse> {
         return (await postExists(route.slug)) ? continueTo(req, false) : toNotFound(req)
       case 'glossary':
         return (await termExists(route.slug)) ? continueTo(req, false) : toNotFound(req)
-      case 'learn':
-        return learnArticleExists(route.product, route.slug) ? continueTo(req, false) : toNotFound(req)
       case 'other':
         return continueTo(req, (await resolvePage(req.nextUrl.pathname)) !== undefined)
       default:

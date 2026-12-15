@@ -32,8 +32,8 @@ test('blog and glossary: exactly one segment, decoded the way Next decodes the r
   assert.deepEqual(classifyPath('/blog/a/b'), { family: 'other' })
 })
 
-test('learn: exactly /learn/<product>/<slug>', () => {
-  assert.deepEqual(classifyPath('/learn/pulse/accesskeys'), { family: 'learn', product: 'pulse', slug: 'accesskeys' })
+test('learn is no longer a family: its addresses are Tier 1 redirects to docs.ciphera.net, so the gate leaves them alone', () => {
+  assert.deepEqual(classifyPath('/learn/pulse/accesskeys'), { family: 'other' })
   assert.deepEqual(classifyPath('/learn/pulse'), { family: 'other' })
   assert.deepEqual(classifyPath('/learn/a/b/c'), { family: 'other' })
 })
@@ -46,7 +46,6 @@ test('the internal CMS route is matched on the whole segment, never as a prefix 
 
 test('an encoding that does not decode is left to Next, never thrown out of the proxy', () => {
   assert.deepEqual(classifyPath('/blog/%E0%A4%A'), { family: 'undecodable' })
-  assert.deepEqual(classifyPath('/learn/pulse/%E0%A4%A'), { family: 'undecodable' })
 })
 
 test('the constants the proxy, the rewrite and the CMS route share', () => {
@@ -87,11 +86,10 @@ test('the proxy and the pages ask the SAME question, so they can never disagree 
   const proxy = code('proxy.ts')
   assert.match(proxy, /await postExists\(route\.slug\)/)
   assert.match(proxy, /await termExists\(route\.slug\)/)
-  assert.match(proxy, /learnArticleExists\(route\.product, route\.slug\)/)
+  assert.doesNotMatch(proxy, /learn/i, 'the proxy no longer knows Learn')
   assert.match(proxy, /await resolvePage\(req\.nextUrl\.pathname\)/)
   assert.match(code('app/blog/[slug]/page.tsx'), /if \(!\(await postExists\(slug\)\)\) notFound\(\)/)
   assert.match(code('app/glossary/[slug]/page.tsx'), /if \(!\(await termExists\(slug\)\)\) notFound\(\)/)
-  assert.match(code('lib/learn.ts'), /if \(!learnArticleExists\(product, slug\)\) return null/)
 })
 
 test('a miss is rewritten (the address stays), and a header a client sends is removed before the router sees it', () => {
