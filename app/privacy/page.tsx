@@ -13,7 +13,7 @@ const CARD = pageCardImages('privacy')
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, GDPR compliance, and your rights. Last updated 14-12-2026.',
+  description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, GDPR compliance, and your rights. Last updated 15-12-2026.',
   alternates: {
     canonical: 'https://ciphera.net/privacy',
   },
@@ -36,7 +36,7 @@ const privacySchema = {
   name: 'Privacy Policy',
   description: 'Ciphera privacy policy: zero-knowledge encryption, minimal data collection, Swiss infrastructure, and GDPR compliance.',
   url: 'https://ciphera.net/privacy',
-  dateModified: '2026-12-14',
+  dateModified: '2026-12-15',
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -199,6 +199,9 @@ const SECTIONS: LegalSectionData<PrivacySectionId>[] = [
           <li><strong>Google</strong> &mdash; Pulse&rsquo;s use and transfer of information received from Google APIs adheres to the{' '}
             <a href="https://developers.google.com/terms/api-services-user-data-policy" className={LINK} target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
         </ul>
+        <p className={P}>
+          <strong>Opening a pull request on GitHub.</strong> A website owner can connect GitHub so that Pulse opens a pull request that adds the Pulse script to their website&rsquo;s code. They sign in to GitHub and choose the account and the repositories on GitHub&rsquo;s own pages. Pulse&rsquo;s server then reads the folder listings and the package.json files it needs to choose the right file, adds one new file with the website&rsquo;s domain and site key on a new branch, and opens the pull request. Pulse keeps the pull request&rsquo;s number and GitHub&rsquo;s numbers for the installation and the repository. It does not keep account or repository names, files or code, and it never sends GitHub analytics or anything about the website&rsquo;s visitors. The branch, the file and the pull request are the owner&rsquo;s own content on GitHub, under their own agreement with GitHub. Until the owner removes the Pulse Analytics App on GitHub, the App can read and write the repositories they chose, and Pulse uses that access only for these steps. Disconnecting in Pulse deletes the numbers at once.
+        </p>
         <p className={P}>
           <strong>Legal basis:</strong> Legitimate interest (anonymous website analytics).
         </p>
@@ -487,7 +490,7 @@ const SECTIONS: LegalSectionData<PrivacySectionId>[] = [
         </p>
         <ul className={UL}>
           <li><strong>CDN/DNS services</strong> — Your requests are routed through global edge servers for performance and DDoS protection. Every request passes through these servers, IP addresses included, and they keep request logs for <span className="tabular-nums text-foreground">3 days</span>.</li>
-          <li><strong>GitHub</strong> — Public source code hosted in the United States. No personal user data is stored on GitHub.</li>
+          <li><strong>GitHub</strong> — Our public source code is hosted in the United States. When a website owner connects GitHub, the pull request Pulse opens for them is stored in their own repository there.</li>
         </ul>
         <p className={P}>
           Where personal data is transferred outside the EEA or Switzerland, we ensure appropriate safeguards are in place, including Standard Contractual Clauses (SCCs) as approved by the European Commission under GDPR Article 46(2)(c), or transfers to countries with an adequacy decision under GDPR Article 45.
@@ -709,7 +712,7 @@ export default function PrivacyPolicyPage() {
       />
       <PageOpeningC title="Privacy Policy" lead={PRIVACY.LEAD}>
         <p className="mt-8 text-sm tabular-nums text-muted-foreground">
-          Last updated: <time dateTime="2026-12-14">14-12-2026</time>
+          Last updated: <time dateTime="2026-12-15">15-12-2026</time>
         </p>
       </PageOpeningC>
       <LegalSections sections={SECTIONS} summaries={PRIVACY.SUMMARIES} next={{ href: '/terms', label: 'Terms of Service' }} />
