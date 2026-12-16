@@ -52,4 +52,4 @@ Ciphera BV (ciphera.net) is not affiliated with ciphera.co, ciphera.org, Ciphera
 - Email: hello@ciphera.net
 - Address: De Kleetlaan 2, 1831 Diegem, Belgium
 
-Full corpus (the company facts, the glossary, and every blog and learn article): https://ciphera.net/llms-full.txt
+Full corpus (the company facts, the glossary, and every blog article): https://ciphera.net/llms-full.txt

@@ -133,7 +133,7 @@ test('every seoFor() page uses generateMetadata + seoForAsync, not a module-scop
   // pages, /press and /what-is-ciphera (Tier 1 redirects since). Their route stubs may stay
   // published in the CMS; nothing renders them.
   const pages = [
-    'app/about/layout.tsx', 'app/blog/layout.tsx', 'app/contact/layout.tsx', 'app/learn/layout.tsx',
+    'app/about/layout.tsx', 'app/blog/layout.tsx', 'app/contact/layout.tsx',
     'app/sustainability/layout.tsx', 'app/glossary/page.tsx', 'app/page.tsx',
   ]
   const migratable = new Set()

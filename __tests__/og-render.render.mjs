@@ -90,13 +90,13 @@ test('a title with a character the font lacks still gets a card, set line by lin
 
 test('card addresses parse back, and nothing else parses', () => {
   assert.match(r.url.page, /^\/og\/page--_61626f7574--[0-9a-f]{12}\.png$/)
-  assert.match(r.url.learn, /^\/og\/learn--_70756c73657e636f72652d7765622d766974616c73--[0-9a-f]{12}\.png$/)
   const [page, learn, upper, dots, jpg, kind] = r.url.parsed
   assert.equal(page.kind, 'page')
   assert.equal(page.key, 'about')
   assert.equal(page.legacy, false)
   // An address from before keys were hex still reads back, flagged, so the route can send it to the hex one.
-  assert.deepEqual(learn, { kind: 'learn', key: 'pulse~core-web-vitals', hash: '0123456789ab', variant: 'card', legacy: true })
+  // Learn cards left with the Learn section (12-2026): its old addresses no longer parse.
+  assert.equal(learn, null)
   assert.equal(upper, null)
   assert.equal(dots, null)
   assert.equal(jpg, null)
@@ -155,7 +155,7 @@ test('pulse-post addresses parse, cards and covers, and nothing near them does',
   assert.equal(shortKind, null)
   assert.equal(longKind, null)
   const [hexLearn, hexCard, hexCover] = r.url.hex.parsed
-  assert.deepEqual(hexLearn, { kind: 'learn', key: 'pulse~core-web-vitals', hash: '0123456789ab', variant: 'card', legacy: false })
+  assert.equal(hexLearn, null)
   assert.deepEqual(hexCard, { kind: 'pulse-post', key: 'google-analytics-alternative', hash: '5afc158210f8', variant: 'card', legacy: false })
   assert.deepEqual(hexCover, { kind: 'pulse-post', key: 'google-analytics-alternative', hash: 'bf9874e6e44e', variant: 'cover', legacy: false })
 })
@@ -163,7 +163,6 @@ test('pulse-post addresses parse, cards and covers, and nothing near them does',
 test('a key is written in hex, so an address never carries the words of its slug', () => {
   // EasyList Cookie's `-cookie-consent-$~script` hid the Pulse post cookie-consent's card on its blog index (27-10-2026).
   assert.equal(r.url.hex.keys.about, '_61626f7574')
-  assert.equal(r.url.hex.keys.learn, '_70756c73657e636f72652d7765622d766974616c73')
   // pulse.ciphera.net builds this address itself (lib/blog-card.ts); its own test pins the same string.
   assert.equal(r.url.hex.pulseCard, 'pulse-post--_676f6f676c652d616e616c79746963732d616c7465726e6174697665--5afc158210f8.png')
   for (const address of r.url.hex.words) {

@@ -50,7 +50,7 @@ export const RICH_TEXT_TAGS = ['p', 'a', 'strong', 'em', 'code', 'br'] as const
  * (18-10-2026): the five product pages it listed were retired (plan D1/D2) and are
  * Tier 1 redirects in next.config.ts, so a page published at one of those addresses
  * can never render and is skipped with a repair like any other coded address. Every
- * coded route (legal, trust, blog, glossary, learn) stays coded; only a path NO coded
+ * coded route (legal, trust, blog, glossary) stays coded; only a path NO coded
  * route owns can serve from the CMS.
  */
 export const MIGRATABLE_PAGE_PATHS: readonly string[] = []
@@ -71,7 +71,7 @@ export const MIGRATABLE_PAGE_PATHS: readonly string[] = []
 export const CODED_ROUTE_PREFIXES: readonly string[] = [
   // Every top-level directory actually under `app/` on this site today.
   '/about', '/sustainability', '/contact',
-  '/privacy', '/terms', '/trust', '/blog', '/glossary', '/learn',
+  '/privacy', '/terms', '/trust', '/blog', '/glossary',
   // Tier 1 (next.config.ts, mirrored by lib/cms/redirect-build.ts's TIER1_EXACT /
   // TIER1_PREFIX) — permanent redirects, not a directory under `app/`, but a path
   // next.config.ts intercepts before any page ever renders, so a page published

@@ -69,8 +69,8 @@ test('a Pulse post’s card is Ciphera’s post card with Pulse’s lockup, its 
   assert.match(loader, /export const PULSE_SITE = 'pulse'/)
   assert.match(loader, /getContentIndex\(PULSE_SITE\)/)
   assert.doesNotMatch(loader, /SITE_KEY/, 'the Pulse loader must never read ciphera.net’s own index')
-  assert.match(read('lib', 'og', 'url.ts'), /const FILE = \/\^\(page\|post\|term\|learn\|pulse-post\)--/)
-  assert.match(read('lib', 'og', 'spec.ts'), /export type OgKind = 'page' \| 'post' \| 'term' \| 'learn' \| 'pulse-post'/)
+  assert.match(read('lib', 'og', 'url.ts'), /const FILE = \/\^\(page\|post\|term\|pulse-post\)--/)
+  assert.match(read('lib', 'og', 'spec.ts'), /export type OgKind = 'page' \| 'post' \| 'term' \| 'pulse-post'/)
 })
 
 test('status.ciphera.net’s card is a page card here, at the address that site declares', () => {

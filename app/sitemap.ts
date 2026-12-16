@@ -1,5 +1,4 @@
 import { MetadataRoute } from 'next'
-import { getLearnArticles } from '@/lib/learn'
 import { getBlogPosts } from '@/lib/blog'
 import { getGlossaryTerms } from '@/lib/glossary'
 import { routeSeoForAsync } from '@/lib/seo'
@@ -69,12 +68,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/blog`,
       lastModified: '2026-10-18',
     },
-
-    // Learn index
-    {
-      url: `${baseUrl}/learn`,
-      lastModified: '2026-03-27',
-    },
   ]
 
   // Glossary index + every term page.
@@ -108,17 +101,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: post.dateModified,
   }))
 
-  // Dynamically add published learn articles, excluding the /learn/pulse
-  // cluster: those are templated Pulse audit-rule reference pages, now
-  // noindex'd (app/learn/[product]/[slug]/page.tsx) so they stay out of the
-  // sitemap too. The /learn index, glossary, and blog entries remain.
-  const learnPages: MetadataRoute.Sitemap = getLearnArticles()
-    .filter((article) => article.product !== 'pulse')
-    .map((article) => ({
-      url: `${baseUrl}/learn/${article.product}/${article.slug}`,
-      lastModified: article.date,
-    }))
-
   // Published CMS pages (§4.2.1: "the sitemap reads the same CDN index"). `[]` when
   // 'page' is off (today's default) or nothing is published — a `ciphera_page` has
   // no noindex field at all (unlike a route stub), so every one with a path is listed.
@@ -132,7 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: p.modifiedGmt ? new Date(p.modifiedGmt) : new Date(),
     }))
 
-  const all = [...staticPages, ...glossaryPages, ...blogPages, ...learnPages, ...cmsPageEntries]
+  const all = [...staticPages, ...glossaryPages, ...blogPages, ...cmsPageEntries]
 
   // 🔴 THE SITEMAP MUST HONOUR THE SAME `robots` VALUE THE PAGE DOES (design §6.7).
   // Level 1 hands the agency a noindex toggle in the CMS. Without this, the first
@@ -142,8 +124,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // improve SEO.
   //
   // 🔑 `lastModified` also prefers the stub's own WordPress timestamp. The hardcoded
-  // dates below stay as the fallback for every route without a stub, and the
-  // /learn/pulse cluster keeps its own exclusion.
+  // dates below stay as the fallback for every route without a stub.
   // The stub comes from the content zone when 'route' is a runtime kind, so a noindex or an
   // edit reaches the sitemap without a build.
   const stubs = await Promise.all(all.map((entry) => routeSeoForAsync(entry.url.replace(baseUrl, '') || '/')))

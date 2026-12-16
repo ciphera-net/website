@@ -8,7 +8,6 @@ import path from 'path'
 // can lag a live CMS edit by up to a deploy cycle even after a kind moves to runtime.
 import { generatedGlossaryTerms as glossaryTerms } from '../lib/glossary.gen'
 import { getBlogPostsSeed } from '../lib/blog'
-import { getLearnArticles } from '../lib/learn'
 import { UNPUBLISHED } from '../components/overhaul/blog/content'
 
 const ROOT = process.cwd()
@@ -144,7 +143,7 @@ function buildLlmsTxt(): string {
   lines.push('- Address: De Kleetlaan 2, 1831 Diegem, Belgium')
   lines.push('')
 
-  lines.push(`Full corpus (the company facts, the glossary, and every blog and learn article): ${SITE}/llms-full.txt`)
+  lines.push(`Full corpus (the company facts, the glossary, and every blog article): ${SITE}/llms-full.txt`)
   lines.push('')
 
   return lines.join('\n')
@@ -156,12 +155,11 @@ function buildLlmsTxt(): string {
 
 function buildLlmsFullTxt(): string {
   const blogPosts = getBlogPostsSeed().filter((p) => !RETIRED_POSTS.has(p.slug))
-  const learnArticles = getLearnArticles()
   const terms = glossaryTerms.filter((t) => !RETIRED_TERMS.has(t.slug))
 
   const lines: string[] = []
   header(lines)
-  lines.push('This file is the companion to llms.txt: the company facts, the complete glossary, and every blog and learn article.')
+  lines.push('This file is the companion to llms.txt: the company facts, the complete glossary, and every blog article.')
   lines.push('')
 
   lines.push(`## ${PULSE.name}`)
@@ -210,19 +208,6 @@ function buildLlmsFullTxt(): string {
       lines.push('')
     }
   }
-
-  lines.push('## Learn articles')
-  lines.push('')
-  if (learnArticles.length === 0) {
-    lines.push('No learn articles are published yet.')
-  } else {
-    for (const a of learnArticles) {
-      lines.push(
-        `- [${a.title}](${SITE}/learn/${a.product}/${a.slug}): ${esc(a.description)}`
-      )
-    }
-  }
-  lines.push('')
 
   lines.push('## Blog')
   lines.push('')

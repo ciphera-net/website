@@ -64,7 +64,7 @@ test('WordPress is the only source of a post: nothing reads the blog from the re
   assert.doesNotMatch(blog, BLOG_FILES, 'lib/blog.ts reads posts from the repository again')
   // The generator imports fs and path to write its outputs; what it must not do is read posts from the repository.
   assert.doesNotMatch(code('scripts/generate-blog-posts.ts'), BLOG_FILES, 'the blog generator reads posts from the repository again')
-  // Nor does any other module build a path into content/blog (Learn keeps its MDX in content/learn).
+  // Nor does any other module build a path into content/blog.
   for (const file of ['app', 'components', 'lib', 'scripts'].flatMap(sources).concat('proxy.ts')) {
     assert.doesNotMatch(code(file), BLOG_DIR, `${file} reads content/blog`)
   }

@@ -37,10 +37,10 @@ before(() => {
 
 const HOME = '{"@type":"ListItem","position":1,"name":"Home","item":"https://ciphera.net"}'
 
-test('plain labels render exactly as before (the /learn breadcrumb, a CMS path)', () => {
+test('plain labels render exactly as before (a one-label breadcrumb, a CMS path)', () => {
   assert.equal(
-    result.learn,
-    `<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[${HOME},{"@type":"ListItem","position":2,"name":"Learn"}]}</script>`
+    result.single,
+    `<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[${HOME},{"@type":"ListItem","position":2,"name":"Blog"}]}</script>`
   )
   assert.equal(
     result.path,

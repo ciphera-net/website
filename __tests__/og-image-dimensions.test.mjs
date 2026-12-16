@@ -75,12 +75,10 @@ test('every coded page takes its share image from its own system card', () => {
     ['app/sustainability/layout.tsx', "pageCardImages('sustainability')"],
     ['app/blog/layout.tsx', "pageCardImages('blog')"],
     ['app/glossary/page.tsx', "pageCardImages('glossary')"],
-    ['app/learn/layout.tsx', "pageCardImages('learn')"],
     ['app/privacy/page.tsx', "pageCardImages('privacy')"],
     ['app/terms/page.tsx', "pageCardImages('terms')"],
     ['app/blog/[slug]/page.tsx', 'postCardImages(slug, post.title)'],
     ['app/glossary/[slug]/page.tsx', 'termCardImages(term.slug, term.term)'],
-    ['app/learn/[product]/[slug]/page.tsx', 'learnCardImages(product, article.slug, article.title)'],
   ]
   for (const [file, call] of routes) {
     const src = read(file)

@@ -23,9 +23,6 @@ export function cardHash(card: OgCard): string {
 /** A brand other than Ciphera is part of the hash; Ciphera's cards keep the addresses they had before brands existed. */
 const brandPart = (card: OgCard) => (card.brand && card.brand !== 'ciphera' ? [card.brand] : [])
 
-/** A Learn article's key joins its product and slug with `~`, a character no slug contains. */
-export const learnKey = (product: string, slug: string) => `${product}~${slug}`
-
 /** A key as an address writes it: `_` and the key's bytes in lowercase hex (`about` is `_61626f7574`). */
 export const addressKey = (key: string) => `_${Buffer.from(key, 'utf8').toString('hex')}`
 
@@ -55,7 +52,7 @@ export type OgVariant = 'card' | 'cover'
 const KEY = /^[a-z0-9][a-z0-9-]*(?:~[a-z0-9][a-z0-9-]*)?$/
 /** The longest key an address carries, in bytes (a WordPress slug is at most 200). */
 const MAX_KEY_BYTES = 256
-const FILE = /^(page|post|term|learn|pulse-post)--(_[0-9a-f]+|[a-z0-9][a-z0-9-]*(?:~[a-z0-9][a-z0-9-]*)?)--([0-9a-f]{12})(--cover)?\.png$/
+const FILE = /^(page|post|term|pulse-post)--(_[0-9a-f]+|[a-z0-9][a-z0-9-]*(?:~[a-z0-9][a-z0-9-]*)?)--([0-9a-f]{12})(--cover)?\.png$/
 
 /**
  * A card or cover address read back. `legacy` is an address from before keys were hex (`post--privacy-tools--…`, until
